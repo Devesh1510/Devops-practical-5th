@@ -10,7 +10,7 @@ pipeline {
             steps {
                 sh 'docker rm -f my-running-app || true'
                 // Deploys to the same network as Prometheus!
-                sh 'docker run -d -p 3000:3000 --name my-running-app --network cicd-net simple-node-app:latest'
+                sh 'docker run -d -p 8081:3000 --name my-running-app --network cicd-net simple-node-app:latest'
             }
         }
     }
